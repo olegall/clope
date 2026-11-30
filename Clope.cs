@@ -38,11 +38,6 @@ internal static class Clope
         }
         var total = (DateTime.Now - now).TotalSeconds;
 
-        var cluster0 = transactionOut.Where(x => x.ClusterId == 0);
-        var cluster2 = transactionOut.Where(x => x.ClusterId == 2);
-        var cluster10 = transactionOut.Where(x => x.ClusterId == 10);
-        var cluster25 = transactionOut.Where(x => x.ClusterId == 25);
-        var cluster26 = transactionOut.Where(x => x.ClusterId == 26);
         //var phase_1_res = Test(clusters);
         #endregion
         #region Phase2
@@ -88,16 +83,35 @@ internal static class Clope
             }
         }
         #endregion
-        RemoveEmptyClusters(ref clusters);
+        // до RemoveEmptyClusters корректно
+        transactionOut = Order(transactionOut);
+        var cluster0_ = transactionOut.Where(x => x.ClusterId == 0).Count();
+        var cluster1_ = transactionOut.Where(x => x.ClusterId == 1).Count();
+        var cluster2_ = transactionOut.Where(x => x.ClusterId == 2).Count();
+        var cluster3_ = transactionOut.Where(x => x.ClusterId == 3).Count();
+        var cluster4_ = transactionOut.Where(x => x.ClusterId == 4).Count();
+        var cluster5_ = transactionOut.Where(x => x.ClusterId == 5).Count();
+        var cluster6_ = transactionOut.Where(x => x.ClusterId == 6).Count();
+        var cluster7_ = transactionOut.Where(x => x.ClusterId == 7).Count();
+        var cluster9_ = transactionOut.Where(x => x.ClusterId == 9).Count();
+        var cluster10_ = transactionOut.Where(x => x.ClusterId == 10).Count();
+        var cluster11_ = transactionOut.Where(x => x.ClusterId == 11).Count();
+        var cluster12_ = transactionOut.Where(x => x.ClusterId == 12).Count();
+        var cluster13_ = transactionOut.Where(x => x.ClusterId == 13).Count();
+        var cluster14_ = transactionOut.Where(x => x.ClusterId == 14).Count();
+        var cluster15_ = transactionOut.Where(x => x.ClusterId == 15).Count();
+        var cluster16_ = transactionOut.Where(x => x.ClusterId == 16).Count();
+        var cluster17_ = transactionOut.Where(x => x.ClusterId == 17).Count();
+        var cluster18_ = transactionOut.Where(x => x.ClusterId == 18).Count();
+        var cluster19_ = transactionOut.Where(x => x.ClusterId == 19).Count();
+        var cluster20_ = transactionOut.Where(x => x.ClusterId == 20).Count();
+        var cluster21 = transactionOut.Where(x => x.ClusterId == 21).Count();
+        var cluster22 = transactionOut.Where(x => x.ClusterId == 22).Count();
+        RemoveEmptyClusters(ref clusters, transactionOut);
         var sum2 = timesLocalMs.Sum()/1000;
         var total2 = (DateTime.Now - now).TotalSeconds;
         var phase_1_2_res = Test(clusters);
 
-        var cluster0_ = transactionOut.Where(x => x.ClusterId == 0);
-        var cluster2_ = transactionOut.Where(x => x.ClusterId == 2);
-        var cluster10_ = transactionOut.Where(x => x.ClusterId == 10);
-        var cluster21 = transactionOut.Where(x => x.ClusterId == 21);
-        var cluster22 = transactionOut.Where(x => x.ClusterId == 22);
         return clusters;
     }
 
@@ -141,8 +155,28 @@ internal static class Clope
 
     private static void AddNewCluster(List<Cluster> clusters) => clusters.Add(new Cluster());
 
-    private static void RemoveEmptyClusters(ref List<Cluster> clusters) => 
+    private static void RemoveEmptyClusters(ref List<Cluster> clusters) =>
         clusters = clusters.Where(x => x.N > 0).ToList();
+    
+    private static List<Output> Order(List<Output> trOut)
+    {
+        trOut = trOut.OrderBy(x => x.ClusterId).ToList();
+        //var a1 = trOut.OrderBy(x => x.ClusterId).ToList().Select(x => x.ClusterId).Distinct();
+        for (int i = 0; i < trOut.Count; i++)
+        {
+            if (i == trOut.Count-1) break;
+
+            if (/*i < trOut.Count - 1 &&*/ trOut[i + 1].ClusterId - trOut[i].ClusterId == 2)
+            {
+                //while (i < transactionOut.Count)
+                for (int j = i; j < trOut.Count; j++)
+                {
+                    trOut[j].ClusterId--;
+                }
+            }
+        }
+        return trOut;
+    }
 
     private static List<string> Test(List<Cluster> clusters)
     {

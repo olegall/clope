@@ -1,5 +1,12 @@
 ﻿namespace clope;
 
+//public class Transaction
+//{
+//    public int Idx { get; set; }
+
+//    public required IEnumerable<int> Items { get; set; }
+//}
+
 internal class Cluster
 {
     public Dictionary<int, int> Hist { get; set; }

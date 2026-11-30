@@ -8,8 +8,7 @@ internal static class Clope
     {
         var now = DateTime.Now;
         var clusters = new List<Cluster>();
-        var transactionOut = new List<Output>();
-        for (int i = 0; i < transactions.Count; i++) transactionOut.Add(new Output { TransactionIdx = i});
+        Output_.Init(transactions.Count);
 
         #region Phase1
         AddNewCluster(clusters);
@@ -34,7 +33,7 @@ internal static class Clope
             clusters[iBestCluster].RecalcAdd(tr);
 
             var idx = transactions.IndexOf(tr);
-            transactionOut.First(x => x.TransactionIdx == idx).ClusterId = iBestCluster;
+            Output_.trOut.First(x => x.TransactionIdx == idx).ClusterId = iBestCluster;
         }
         var total = (DateTime.Now - now).TotalSeconds;
 
@@ -76,7 +75,7 @@ internal static class Clope
                     clusters[iBestCluster].RecalcAdd(tr);
 
                     var idx = transactions.IndexOf(tr);
-                    transactionOut.First(x => x.TransactionIdx == idx).ClusterId = iBestCluster;
+                    Output_.trOut.First(x => x.TransactionIdx == idx).ClusterId = iBestCluster;
 
                     moved = true;
                 }
@@ -84,7 +83,7 @@ internal static class Clope
         }
         #endregion
         // до RemoveEmptyClusters корректно
-        transactionOut = Order(transactionOut);
+        var transactionOut = Output_.Order();
         var cluster0_ = transactionOut.Where(x => x.ClusterId == 0).Count();
         var cluster1_ = transactionOut.Where(x => x.ClusterId == 1).Count();
         var cluster2_ = transactionOut.Where(x => x.ClusterId == 2).Count();
@@ -93,6 +92,7 @@ internal static class Clope
         var cluster5_ = transactionOut.Where(x => x.ClusterId == 5).Count();
         var cluster6_ = transactionOut.Where(x => x.ClusterId == 6).Count();
         var cluster7_ = transactionOut.Where(x => x.ClusterId == 7).Count();
+        var cluster8_ = transactionOut.Where(x => x.ClusterId == 8).Count();
         var cluster9_ = transactionOut.Where(x => x.ClusterId == 9).Count();
         var cluster10_ = transactionOut.Where(x => x.ClusterId == 10).Count();
         var cluster11_ = transactionOut.Where(x => x.ClusterId == 11).Count();
@@ -107,7 +107,7 @@ internal static class Clope
         var cluster20_ = transactionOut.Where(x => x.ClusterId == 20).Count();
         var cluster21 = transactionOut.Where(x => x.ClusterId == 21).Count();
         var cluster22 = transactionOut.Where(x => x.ClusterId == 22).Count();
-        RemoveEmptyClusters(ref clusters, transactionOut);
+        RemoveEmptyClusters(ref clusters);
         var sum2 = timesLocalMs.Sum()/1000;
         var total2 = (DateTime.Now - now).TotalSeconds;
         var phase_1_2_res = Test(clusters);
@@ -158,26 +158,6 @@ internal static class Clope
     private static void RemoveEmptyClusters(ref List<Cluster> clusters) =>
         clusters = clusters.Where(x => x.N > 0).ToList();
     
-    private static List<Output> Order(List<Output> trOut)
-    {
-        trOut = trOut.OrderBy(x => x.ClusterId).ToList();
-        //var a1 = trOut.OrderBy(x => x.ClusterId).ToList().Select(x => x.ClusterId).Distinct();
-        for (int i = 0; i < trOut.Count; i++)
-        {
-            if (i == trOut.Count-1) break;
-
-            if (/*i < trOut.Count - 1 &&*/ trOut[i + 1].ClusterId - trOut[i].ClusterId == 2)
-            {
-                //while (i < transactionOut.Count)
-                for (int j = i; j < trOut.Count; j++)
-                {
-                    trOut[j].ClusterId--;
-                }
-            }
-        }
-        return trOut;
-    }
-
     private static List<string> Test(List<Cluster> clusters)
     {
         var strs = new List<string>();

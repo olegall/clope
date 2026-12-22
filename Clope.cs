@@ -8,7 +8,7 @@ internal static class Clope
     {
         var now = DateTime.Now;
         var clusters = new List<Cluster>();
-        Output_.Init(transactions.Count);
+        Result.Init(transactions.Count);
 
         #region Phase1
         AddNewCluster(clusters);
@@ -33,7 +33,7 @@ internal static class Clope
             clusters[iBestCluster].RecalcAdd(tr);
 
             var idx = transactions.IndexOf(tr);
-            Output_.TrOut.First(x => x.TransactionIdx == idx).ClusterId = iBestCluster;
+            Result.TrOut.First(x => x.TransactionIdx == idx).ClusterId = iBestCluster;
         }
         var total = (DateTime.Now - now).TotalSeconds;
 
@@ -75,7 +75,7 @@ internal static class Clope
                     clusters[iBestCluster].RecalcAdd(tr);
 
                     var idx = transactions.IndexOf(tr);
-                    Output_.TrOut.First(x => x.TransactionIdx == idx).ClusterId = iBestCluster;
+                    Result.TrOut.First(x => x.TransactionIdx == idx).ClusterId = iBestCluster;
 
                     moved = true;
                 }
@@ -113,7 +113,7 @@ internal static class Clope
         //var cluster22 = transactionOut.Where(x => x.ClusterId == 22).Count();
         #endregion
 
-        return Output_.Order();
+        return Result.Order();
     }
 
     /// <summary>

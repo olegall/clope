@@ -1,6 +1,6 @@
 ﻿namespace clope;
 
-internal class Output_
+internal class Result
 {
     public static List<Output> TrOut { get; private set; } = [];
 

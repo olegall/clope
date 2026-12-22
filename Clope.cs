@@ -4,7 +4,7 @@ internal static class Clope
 {
     private const double rep = 2.6;
     public static List<double> timesLocalMs = [];
-    public static List<Cluster> Clusterize(List<int[]> transactions)
+    public static List<Output> Clusterize(List<int[]> transactions)
     {
         var now = DateTime.Now;
         var clusters = new List<Cluster>();
@@ -82,37 +82,38 @@ internal static class Clope
             }
         }
         #endregion
-        // до RemoveEmptyClusters корректно
-        var transactionOut = Output_.Order();
-        var cluster0_ = transactionOut.Where(x => x.ClusterId == 0).Count();
-        var cluster1_ = transactionOut.Where(x => x.ClusterId == 1).Count();
-        var cluster2_ = transactionOut.Where(x => x.ClusterId == 2).Count();
-        var cluster3_ = transactionOut.Where(x => x.ClusterId == 3).Count();
-        var cluster4_ = transactionOut.Where(x => x.ClusterId == 4).Count();
-        var cluster5_ = transactionOut.Where(x => x.ClusterId == 5).Count();
-        var cluster6_ = transactionOut.Where(x => x.ClusterId == 6).Count();
-        var cluster7_ = transactionOut.Where(x => x.ClusterId == 7).Count();
-        var cluster8_ = transactionOut.Where(x => x.ClusterId == 8).Count();
-        var cluster9_ = transactionOut.Where(x => x.ClusterId == 9).Count();
-        var cluster10_ = transactionOut.Where(x => x.ClusterId == 10).Count();
-        var cluster11_ = transactionOut.Where(x => x.ClusterId == 11).Count();
-        var cluster12_ = transactionOut.Where(x => x.ClusterId == 12).Count();
-        var cluster13_ = transactionOut.Where(x => x.ClusterId == 13).Count();
-        var cluster14_ = transactionOut.Where(x => x.ClusterId == 14).Count();
-        var cluster15_ = transactionOut.Where(x => x.ClusterId == 15).Count();
-        var cluster16_ = transactionOut.Where(x => x.ClusterId == 16).Count();
-        var cluster17_ = transactionOut.Where(x => x.ClusterId == 17).Count();
-        var cluster18_ = transactionOut.Where(x => x.ClusterId == 18).Count();
-        var cluster19_ = transactionOut.Where(x => x.ClusterId == 19).Count();
-        var cluster20_ = transactionOut.Where(x => x.ClusterId == 20).Count();
-        var cluster21 = transactionOut.Where(x => x.ClusterId == 21).Count();
-        var cluster22 = transactionOut.Where(x => x.ClusterId == 22).Count();
         RemoveEmptyClusters(ref clusters);
         var sum2 = timesLocalMs.Sum()/1000;
         var total2 = (DateTime.Now - now).TotalSeconds;
         var phase_1_2_res = Test(clusters);
+        #region test output
+        //var transactionOut = Output_.Order();
+        //var cluster0_ = transactionOut.Where(x => x.ClusterId == 0).Count();
+        //var cluster1_ = transactionOut.Where(x => x.ClusterId == 1).Count();
+        //var cluster2_ = transactionOut.Where(x => x.ClusterId == 2).Count();
+        //var cluster3_ = transactionOut.Where(x => x.ClusterId == 3).Count();
+        //var cluster4_ = transactionOut.Where(x => x.ClusterId == 4).Count();
+        //var cluster5_ = transactionOut.Where(x => x.ClusterId == 5).Count();
+        //var cluster6_ = transactionOut.Where(x => x.ClusterId == 6).Count();
+        //var cluster7_ = transactionOut.Where(x => x.ClusterId == 7).Count();
+        //var cluster8_ = transactionOut.Where(x => x.ClusterId == 8).Count();
+        //var cluster9_ = transactionOut.Where(x => x.ClusterId == 9).Count();
+        //var cluster10_ = transactionOut.Where(x => x.ClusterId == 10).Count();
+        //var cluster11_ = transactionOut.Where(x => x.ClusterId == 11).Count();
+        //var cluster12_ = transactionOut.Where(x => x.ClusterId == 12).Count();
+        //var cluster13_ = transactionOut.Where(x => x.ClusterId == 13).Count();
+        //var cluster14_ = transactionOut.Where(x => x.ClusterId == 14).Count();
+        //var cluster15_ = transactionOut.Where(x => x.ClusterId == 15).Count();
+        //var cluster16_ = transactionOut.Where(x => x.ClusterId == 16).Count();
+        //var cluster17_ = transactionOut.Where(x => x.ClusterId == 17).Count();
+        //var cluster18_ = transactionOut.Where(x => x.ClusterId == 18).Count();
+        //var cluster19_ = transactionOut.Where(x => x.ClusterId == 19).Count();
+        //var cluster20_ = transactionOut.Where(x => x.ClusterId == 20).Count();
+        //var cluster21 = transactionOut.Where(x => x.ClusterId == 21).Count();
+        //var cluster22 = transactionOut.Where(x => x.ClusterId == 22).Count();
+        #endregion
 
-        return clusters;
+        return Output_.Order();
     }
 
     /// <summary>

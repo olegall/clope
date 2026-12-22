@@ -1,4 +1,5 @@
 ﻿using clope;
 
 var data = MushroomDataSet.Normalize("data\\agaricus-lepiota.data");
-Clope.Clusterize(data.ToList());
+var result = Clope.Clusterize(data.ToList());
+var debug = 0;

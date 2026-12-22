@@ -2,28 +2,28 @@
 
 internal class Output_
 {
-    public static List<Output> trOut = [];
+    public static List<Output> TrOut { get; private set; } = [];
 
     public static void Init(int transactionsCount)
     {
-        for (int i = 0; i < transactionsCount; i++) trOut.Add(new Output { TransactionIdx = i });
+        TrOut = Enumerable.Range(0, transactionsCount).Select(x => new Output { TransactionIdx = x }).ToList();
     }
 
     public static List<Output> Order()
     {
-        trOut = trOut.OrderBy(x => x.ClusterId).ToList();
-        for (int i = 0; i < trOut.Count; i++)
+        TrOut = [.. TrOut.OrderBy(x => x.ClusterId)];
+        for (int i = 0; i < TrOut.Count; i++)
         {
-            if (i == trOut.Count - 1) break;
-            var diff = trOut[i + 1].ClusterId - trOut[i].ClusterId;
+            if (i == TrOut.Count - 1) break;
+            var diff = TrOut[i + 1].ClusterId - TrOut[i].ClusterId;
             if (diff > 1)
             {
-                for (int j = i; j < trOut.Count; j++)
+                for (int j = i; j < TrOut.Count; j++)
                 {
-                    trOut[j].ClusterId -= diff;
+                    TrOut[j].ClusterId -= diff;
                 }
             }
         }
-        return trOut;
+        return TrOut;
     }
 }

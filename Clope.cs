@@ -33,7 +33,7 @@ internal static class Clope
             clusters[iBestCluster].RecalcAdd(tr);
 
             var idx = transactions.IndexOf(tr);
-            Output_.trOut.First(x => x.TransactionIdx == idx).ClusterId = iBestCluster;
+            Output_.TrOut.First(x => x.TransactionIdx == idx).ClusterId = iBestCluster;
         }
         var total = (DateTime.Now - now).TotalSeconds;
 
@@ -75,7 +75,7 @@ internal static class Clope
                     clusters[iBestCluster].RecalcAdd(tr);
 
                     var idx = transactions.IndexOf(tr);
-                    Output_.trOut.First(x => x.TransactionIdx == idx).ClusterId = iBestCluster;
+                    Output_.TrOut.First(x => x.TransactionIdx == idx).ClusterId = iBestCluster;
 
                     moved = true;
                 }

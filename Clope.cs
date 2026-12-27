@@ -85,7 +85,7 @@ internal static class Clope
             }
         }
         #endregion
-        RemoveEmptyClusters(ref clusters);
+        RemoveEmptyClusters(clusters);
         var sum2 = timesLocalMs.Sum()/1000;
         var total2 = (DateTime.Now - now).TotalSeconds;
         var phase_1_2_res = Test(clusters);
@@ -157,8 +157,7 @@ internal static class Clope
 
     private static void AddNewCluster(List<Cluster> clusters) => clusters.Add(new Cluster());
 
-    private static void RemoveEmptyClusters(ref List<Cluster> clusters) =>
-        clusters = clusters.Where(x => x.N > 0).ToList();
+    private static void RemoveEmptyClusters(List<Cluster> clusters) => clusters.RemoveAll(x => x.N == 0);
     
     private static List<string> Test(List<Cluster> clusters)
     {

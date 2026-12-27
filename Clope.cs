@@ -18,7 +18,7 @@ internal static class Clope
             var iBestCluster = 0;
             for (var i = 0; i < clusters.Count; i++)
             {
-                var da = DeltaAdd(clusters[i], tr, i);
+                var da = DeltaAdd(clusters[i], tr);
                 if (da > maxDelta)
                 {
                     maxDelta = da;
@@ -49,13 +49,12 @@ internal static class Clope
                 double maxDelta = 0;
                 var iBestCluster = 0;
                 var act = clusters.First(x => x.Transactions.Contains(tr)); // какой-то кластер в любом случае будет содержать тр-ю, т.к. кластеры сформированы тр-ми в фазе 1
-                var actIdx = clusters.IndexOf(act);
-                var dr = DeltaRemove(act, tr, actIdx);
+                var dr = DeltaRemove(act, tr);
                 for (var i = 0; i < clusters.Count; i++)
                 {
                     if (clusters[i] == act) continue;
 
-                    var da = DeltaAdd(clusters[i], tr, i);
+                    var da = DeltaAdd(clusters[i], tr);
                     if (da + dr > maxDelta)
                     {
                         maxDelta = da + dr;
@@ -125,7 +124,7 @@ internal static class Clope
         if (clusters[iBestCluster].N == 0) AddNewCluster(clusters);
     }
 
-    private static double DeltaAdd(Cluster C, int[] tr, int clusterId)
+    private static double DeltaAdd(Cluster C, int[] tr)
     {
         if (C.N == 0) return tr.Length / tr.Length.P(rep);
 
@@ -142,7 +141,7 @@ internal static class Clope
         return res;
     }
 
-    private static double DeltaRemove(Cluster C, int[] tr, int clusterId)
+    private static double DeltaRemove(Cluster C, int[] tr)
     {
         var Wnew2 = C.Hist.Keys.Count();
         var Snew2 = C.S - tr.Length;

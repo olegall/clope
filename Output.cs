@@ -5,6 +5,4 @@ internal class Output
     public int TransactionIdx { get; set; }
 
     public int ClusterId { get; set; }
-
-    //public int[] Transaction { get; set; }
 }

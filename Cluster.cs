@@ -9,7 +9,7 @@
 
 internal class Cluster
 {
-    public Dictionary<int, int> Hist { get; set; }
+    public Dictionary<int, int> Hist { get; private set; } = [];
 
     /// <summary>
     /// Упорядочить каждую транз-ю - см. картинку кластеров и разбиений над ней https://loginom.ru/blog/clope
@@ -27,7 +27,6 @@ internal class Cluster
 
     public void RecalcAdd(int[] tr)
     {
-        if (Hist is null) Hist = [];
         foreach (var item in tr)
         {
             Hist.TryGetValue(item, out int occ); // новый уникальный элемент. c = 0, если гист-ма (словарь) не содержит
@@ -37,7 +36,6 @@ internal class Cluster
     
     public void RecalcRemove(int[] tr)
     {
-        if (Hist is null) Hist = [];
         foreach (var item in tr)
         {
             Hist.TryGetValue(item, out int occ); // новый уникальный элемент. c = 0, если гист-ма (словарь) не содержит

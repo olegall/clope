@@ -26,7 +26,7 @@ internal static class Clope
                 }
             }
             //var iBestCluster = clusters.IndexOf(clusters.MaxBy(x => DeltaAdd(x, tr)));
-
+            #region temp
             AddNewClusterIfBestIsEmpty(clusters, iBestCluster);
 
             clusters[iBestCluster].Transactions.Add(tr); //i=0
@@ -34,6 +34,7 @@ internal static class Clope
 
             var idx = transactions.IndexOf(tr);
             Result.TrOut.First(x => x.TransactionIdx == idx).ClusterId = iBestCluster;
+            #endregion
         }
         var total = (DateTime.Now - now).TotalSeconds;
 
@@ -63,6 +64,9 @@ internal static class Clope
                 }
                 // TODO преобразовать в словарь, искать по и-су
                 //var iBestCluster = clusters.IndexOf(clusters.Where(x => x != act).MaxBy(x => { maxDelta = DeltaAdd(x, tr) + DeltaRemove(act, tr); return maxDelta; }));
+
+                //clusters.Remove(act);
+                //var iBestCluster = clusters.IndexOf(clusters.MaxBy(x => DeltaAdd(x, tr) + dr));
                 if (maxDelta > 0)
                 {
                     AddNewClusterIfBestIsEmpty(clusters, iBestCluster);
@@ -128,28 +132,26 @@ internal static class Clope
     {
         if (C.N == 0) return tr.Length / tr.Length.P(rep);
 
+        var Wnew = C.Hist.Keys.Count;
         var Snew = C.S + tr.Length;
-
-        var Wnew2 = C.Hist.Keys.Count();
-        var Snew2 = C.S + tr.Length;
         foreach (var item in tr)
         {
-            if (!C.Hist.Keys.Contains(item)) Wnew2++;
+            if (!C.Hist.ContainsKey(item)) Wnew++;
         }
-        var res = Snew2 * (C.N + 1) / Wnew2.P(rep) - C.S * C.N / C.Hist.Count().P(rep);
+        var res = Snew * (C.N + 1) / Wnew.P(rep) - C.S * C.N / C.Hist.Count.P(rep);
         //var res = Snew * (C.N + 1) / Math.Pow(Wnew, r) - C.S * C.N / Math.Pow(hg.Count/*C.W*/, r);
         return res;
     }
 
     private static double DeltaRemove(Cluster C, int[] tr)
     {
-        var Wnew2 = C.Hist.Keys.Count();
-        var Snew2 = C.S - tr.Length;
+        var Wnew = C.Hist.Keys.Count;
+        var Snew = C.S - tr.Length;
         foreach (var item in tr)
         {
-            if (!C.Hist.Keys.Contains(item)) Wnew2--;
+            if (!C.Hist.ContainsKey(item)) Wnew--;
         }
-        var res = Snew2 * (C.N - 1) / Wnew2.P(rep) - C.S * C.N / C.Hist.Count().P(rep);
+        var res = Snew * (C.N - 1) / Wnew.P(rep) - C.S * C.N / C.Hist.Count.P(rep);
         return res;
     }
 
